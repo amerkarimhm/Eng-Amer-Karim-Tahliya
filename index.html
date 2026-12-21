@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحلية · حاسبة محطة التناضح العكسي: التصرف والضغط والطاقة — Eng Amer Karim</title>
+<meta name="description" content="حاسبة تحلية: نسبة الاسترجاع ومياه الرفض وملوحة الرفض، الضغط الأسموزي والضغط المطلوب، الطاقة النوعية لكل متر مكعب، عدد الأغشية، والكهرباء والتكلفة اليومية وتكلفة المتر المكعب. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="تحلية · حاسبة محطة التناضح العكسي: التصرف والضغط والطاقة — Eng Amer Karim">
+<meta property="og:description" content="من ملوحة الماء والتصرف المطلوب لعدد الأغشية والضغط والطاقة والتكلفة.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Tahliya/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .nav{flex-wrap:wrap}
+  .nav ul{display:flex;order:3;width:100%;margin-inline-start:0;justify-content:flex-start;gap:10px;
+    overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul a{font-size:.84rem;white-space:nowrap}
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:flex;order:3;width:100%;margin-inline-start:0;justify-content:flex-start;gap:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+
+.scene .sling{stroke-linecap:round}
+.scene .shim{animation:shim 4.6s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.25}50%{opacity:.75}}
+.scene .hgr{animation:tpulse 3.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.45}50%{opacity:1}}
+table.dt td b{color:var(--grn2)}
+.panel{overflow-x:auto}
+table.dt td,table.dt th{overflow-wrap:anywhere}
+.flag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:700}
+.flag.ok{background:rgba(87,201,139,.15);border:1px solid rgba(87,201,139,.5);color:#9ff0c4}
+.flag.warn{background:rgba(240,180,41,.15);border:1px solid rgba(240,180,41,.55);color:#ffd98a}
+.flag.bad{background:rgba(239,91,91,.15);border:1px solid rgba(239,91,91,.55);color:#ffb4b4}
+@media(max-width:560px){
+  .f .row{flex-wrap:wrap}
+  .f .row input[type=number]{order:1;flex:1 1 120px;width:auto}
+  .f .row .val{order:2;text-align:right}
+  .f .row input[type=range]{order:3;width:100%;flex:0 0 100%}
+  .f .row select{order:1;flex:1 1 140px}
+}
+@keyframes heatflow{0%{opacity:.15;transform:translateX(0)}50%{opacity:.95;transform:translateX(7px)}100%{opacity:.15;transform:translateX(14px)}}
+.scene .drop{animation:fall 1.15s linear infinite}
+@keyframes fall{0%{opacity:0;transform:translate(0,-14px)}25%{opacity:.85}100%{opacity:0;transform:translate(-9px,52px)}}
+.scene .flow{animation:flow 1.9s linear infinite}
+@keyframes flow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-24}}
+.scene .rip{animation:rip 3s ease-out infinite}
+@keyframes rip{0%{opacity:.55;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.scene svg .rip{transform-origin:70px 300px}
+.dhint{font-size:.78rem;color:var(--grn2);direction:ltr;text-align:left}
+table.dt tbody tr{cursor:pointer}
+table.dt tbody tr:hover td{background:rgba(87,201,139,.06)}
+.scene .drop2{animation:d2 1.6s linear infinite}
+@keyframes d2{0%{opacity:.2}50%{opacity:.9}100%{opacity:.2}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#recovery">الاسترجاع</a></li>
+      <li><a href="#salinity">الملوحة</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">مياه · تناضح عكسي</div>
+        <h1>تحلية — أغشية وضغط وطاقة</h1>
+        <p class="lead">الملوحة بتحدد الضغط الأسموزي، ونسبة الاسترجاع بتحدد ملوحة الرفض وبالتالي الضغط المطلوب. من التصرف المطلوب وعدد ساعات التشغيل بتطلع عدد الأغشية، والطاقة النوعية لكل متر مكعب، والكهرباء والتكلفة اليومية وتكلفة المتر.</p>
+        <div class="chips">
+          <span class="chip">π ≈ 0.7 × الملوحة (جم/لتر)</span>
+          <span class="chip">الاسترجاع = المنتج ÷ الداخل</span>
+          <span class="chip">طاقة نوعية kWh/m³</span>
+          <span class="chip">حدود إدخال مقصوصة</span>
+        </div>
+      </div>
+      <div class="scene" id="scene" aria-label="مخطط محطة تناضح عكسي: مضخة وأغشية ومخرجين">
+        <svg id="svg" viewBox="0 0 460 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="مخطط محطة تحلية">
+          <defs>
+            <linearGradient id="gBgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16222c"/><stop offset="1" stop-color="#0c141a"/></linearGradient>
+            <linearGradient id="gVesT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3b0"/><stop offset="1" stop-color="#4d6b7f"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="380" fill="url(#gBgT)"/>
+          <g id="gPlant"></g><g id="gLabels"></g>
+        </svg>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات المحطة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="brackish">مياه جوفية ٣٠٠٠ · ٢٠ م³/يوم</button>
+      <button type="button" data-p="brackish2">مياه جوفية ٦٠٠٠ · ٥٠ م³/يوم</button>
+      <button type="button" data-p="sea">مياه بحر ٣٥٠٠٠ · ١٠٠ م³/يوم</button>
+      <button type="button" data-p="small">وحدة صغيرة ١٠٠٠ · ٥ م³/يوم</button>
+    </div>
+    <div class="grid">
+      <div class="f"><label for="tds">ملوحة الماء الداخل (ppm)</label>
+        <div class="row"><input type="number" id="tds" min="200" max="45000" step="100" value="3000"><input type="range" id="tdsR" min="200" max="45000" step="100" value="3000"><span class="val" id="tdsV">٣٠٠٠</span></div>
+        <div class="hint">مياه نهر ٢٠٠–٤٠٠ · جوفية ١٠٠٠–٦٠٠٠ · بحر ٣٥٠٠٠</div></div>
+      <div class="f"><label for="prod">الماء المنتج المطلوب (م³/يوم)</label>
+        <div class="row"><input type="number" id="prod" min="1" max="500" step="1" value="20"><input type="range" id="prodR" min="1" max="500" step="1" value="20"><span class="val" id="prodV">٢٠</span></div></div>
+      <div class="f"><label for="rec">نسبة الاسترجاع (%)</label>
+        <div class="row"><input type="number" id="rec" min="30" max="85" step="5" value="65"><input type="range" id="recR" min="30" max="85" step="5" value="65"><span class="val" id="recV">٦٥</span></div>
+        <div class="hint">جوفية ٦٥–٨٠ · بحر ٣٥–٤٥</div></div>
+      <div class="f"><label for="rej">نسبة الرفض الملحي (%)</label>
+        <div class="row"><input type="number" id="rej" min="90" max="99.5" step="0.5" value="97"><input type="range" id="rejR" min="90" max="99.5" step="0.5" value="97"><span class="val" id="rejV">٩٧</span></div></div>
+      <div class="f"><label for="flux">تدفق الغشاء (لتر/م²/ساعة)</label>
+        <div class="row"><input type="number" id="flux" min="10" max="30" step="1" value="18"><input type="range" id="fluxR" min="10" max="30" step="1" value="18"><span class="val" id="fluxV">١٨</span></div></div>
+      <div class="f"><label for="area">مساحة الغشاء (م²)</label>
+        <div class="row"><select id="area">
+          <option value="2.8">٢٫٨ (٤٠٢١)</option><option value="7.4">٧٫٤ (٤٠٤٠)</option><option value="37" selected>٣٧ (٨٠٤٠)</option>
+        </select></div></div>
+      <div class="f"><label for="margin">هامش الضغط التصميمي (بار)</label>
+        <div class="row"><input type="number" id="margin" min="2" max="10" step="1" value="5"><input type="range" id="marginR" min="2" max="10" step="1" value="5"><span class="val" id="marginV">٥</span></div>
+        <div class="hint">فوق الضغط الأسموزي لدفع المياه</div></div>
+      <div class="f"><label for="eff">كفاءة المضخة (%)</label>
+        <div class="row"><input type="number" id="eff" min="50" max="90" step="5" value="75"><input type="range" id="effR" min="50" max="90" step="5" value="75"><span class="val" id="effV">٧٥</span></div></div>
+      <div class="f"><label for="hours">ساعات التشغيل يومياً</label>
+        <div class="row"><input type="number" id="hours" min="8" max="24" step="1" value="20"><input type="range" id="hoursR" min="8" max="24" step="1" value="20"><span class="val" id="hoursV">٢٠</span></div></div>
+      <div class="f"><label for="pe">سعر الكهرباء (جنيه/ك.و.س)</label>
+        <div class="row"><input type="number" id="pe" min="0.5" max="10" step="0.5" value="2.5"><input type="range" id="peR" min="0.5" max="10" step="0.5" value="2.5"><span class="val" id="peV">٢٫٥</span></div></div>
+      <div class="f"><label for="pm">سعر الغشاء (جنيه)</label>
+        <div class="row"><input type="number" id="pm" min="500" max="50000" step="500" value="9000"><input type="range" id="pmR" min="500" max="50000" step="500" value="9000"><span class="val" id="pmV">٩٠٠٠</span></div></div>
+      <div class="f"><label for="life">عمر الغشاء (سنة)</label>
+        <div class="row"><input type="number" id="life" min="1" max="7" step="1" value="3"><input type="range" id="lifeR" min="1" max="7" step="1" value="3"><span class="val" id="lifeV">٣</span></div></div>
+      <div class="f"><label for="pchem">كيماويات (جنيه/م³)</label>
+        <div class="row"><input type="number" id="pchem" min="0" max="10" step="0.5" value="1.5"><input type="range" id="pchemR" min="0" max="10" step="0.5" value="1.5"><span class="val" id="pchemV">١٫٥</span></div></div>
+    </div>
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">الضغط المطلوب</div><div class="v" id="oP">—<span class="u"> بار</span></div></div>
+      <div class="kpi"><div class="k">الماء الداخل</div><div class="v" id="oFeed">—<span class="u"> م³/يوم</span></div></div>
+      <div class="kpi"><div class="k">مياه الرفض</div><div class="v" id="oConc">—<span class="u"> م³/يوم</span></div></div>
+      <div class="kpi"><div class="k">ملوحة الرفض</div><div class="v" id="oTdsC">—<span class="u"> ppm</span></div></div>
+      <div class="kpi"><div class="k">ملوحة المنتج</div><div class="v" id="oTdsP">—<span class="u"> ppm</span></div></div>
+      <div class="kpi"><div class="k">الضغط الأسموزي للرفض</div><div class="v" id="oPi">—<span class="u"> بار</span></div></div>
+      <div class="kpi"><div class="k">الطاقة النوعية</div><div class="v" id="oSec">—<span class="u"> ك.و.س/م³</span></div></div>
+      <div class="kpi"><div class="k">عدد الأغشية</div><div class="v" id="oMem">—<span class="u"> غشاء</span></div></div>
+      <div class="kpi"><div class="k">كهرباء يومية</div><div class="v" id="oKwh">—<span class="u"> ك.و.س</span></div></div>
+      <div class="kpi"><div class="k">التكلفة اليومية</div><div class="v" id="oCostD">—<span class="u"> جنيه</span></div></div>
+      <div class="kpi"><div class="k">تكلفة المتر المكعب</div><div class="v" id="oCostM3">—<span class="u"> جنيه/م³</span></div></div>
+      <div class="kpi"><div class="k">تصرف المنتج بالساعة</div><div class="v" id="oQh">—<span class="u"> لتر/ساعة</span></div></div>
+    </div>
+    <div class="note" id="note">—</div>
+  </section>
+
+  <section class="blk" id="recovery">
+    <h2>نسبة الاسترجاع — من ٤٠ لـ ٨٥٪</h2>
+    <p class="muted">كل ما الاسترجاع يزيد، الرفض يقل وملوحته تزيد والضغط والطاقة يزيدوا. اضغط على أي صف تختار النسبة.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="recTbl">
+      <thead><tr><th>الاسترجاع</th><th>الماء الداخل</th><th>ملوحة الرفض</th><th>الضغط</th><th>الطاقة النوعية</th><th>الحالة</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="blk" id="salinity">
+    <h2>الملوحة — من ٥٠٠ لـ ٤٠٬٠٠٠ ppm</h2>
+    <p class="muted">الملوحة بترفع الضغط الأسموزي، وبالتالي الضغط المطلوب والطاقة النوعية.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="tdsTbl">
+      <thead><tr><th>الملوحة</th><th>الضغط الأسموزي للرفض</th><th>الضغط المطلوب</th><th>الطاقة النوعية</th><th>تكلفة م³</th><th>الحالة</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>الاسترجاع:</b> المنتج ÷ الداخل، فالداخل = المنتج ÷ نسبة الاسترجاع، والرفض = الداخل − المنتج.</li>
+      <li><b>ملوحة الرفض:</b> الملوحة الداخلة ÷ (١ − الاسترجاع) — لأن الأملاح كلها بتفضل في الجزء اللي مش نزل كمنتج.</li>
+      <li><b>ملوحة المنتج:</b> الملوحة الداخلة × (١ − نسبة الرفض الملحي).</li>
+      <li><b>الضغط الأسموزي:</b> π ≈ ٠٫٧ × الملوحة بالجرام لكل لتر (بار) لكلوريد الصوديوم.</li>
+      <li><b>الضغط المطلوب:</b> الضغط الأسموزي للرفض + هامش التصميم (لازم الضغط يزيد عن الأسموزي عشان المياه تعدي الغشاء).</li>
+      <li><b>الطاقة النوعية:</b> الضغط ÷ (٣٦ × الاسترجاع × كفاءة المضخة) كيلوواط ساعة لكل متر مكعب.</li>
+      <li><b>عدد الأغشية:</b> تصرف المنتج باللتر/ساعة ÷ (تدفق الغشاء × مساحة الغشاء)، مقرّب لفوق.</li>
+      <li><b>التكلفة:</b> كهرباء = الطاقة النوعية × المنتج × سعر الكيلوواط ساعة، + كيماويات × المنتج، + إهلاك الأغشية = عدد الأغشية × سعر الغشاء ÷ (العمر × ٣٦٥).</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>π = ٠٫٧ × الملوحة ده من فين؟</summary><p>من قانون فانت هوف للضغط الأسموزي: π = i × c × R × T. لكلوريد الصوديوم عند حرارة الغرفة الناتج بيطلع حوالي ٠٫٧ بار لكل جرام في اللتر. لأملاح مختلفة (كبريتات، كالسيوم) الرقم بيختلف شوية، وده تقدير هندسي متعارف عليه للحسابات الأولية.</p></details>
+    <details><summary>ليه الضغط المطلوب أعلى من الضغط الأسموزي؟</summary><p>لأن الضغط الأسموزي هو الحد اللي عنده السريان بيقف. عشان المياه تعدي الغشاء بمعدل معين، لازم ضغط أعلى منه (الضغط الدافع الصافي). الهامش في الحاسبة تقديري ٥ بار، وبيحدده المصمم من تدفق الغشاء ودرجة الحرارة.</p></details>
+    <details><summary>الطاقة النوعية ٠٫٦ ك.و.س/م³ قليلة؟</summary><p>لمياه جوفية ٣٠٠٠ ppm ده رقم منطقي (المتعارف عليه ٠٫٥–١٫٥). مياه البحر بتطلع ٣–٤ ك.و.س/م³ لأن الضغط المطلوب ٦٠–٧٠ بار. جرّب إعداد «مياه بحر» في الحاسبة وشوف الفرق.</p></details>
+    <details><summary>فيه استرجاع للطاقة؟</summary><p>لأ — الحاسبة مش بتحسب أجهزة استرجاع الطاقة (energy recovery) اللي بتوفر ٣٠–٤٠٪ من طاقة مياه البحر. لو المحطة فيها ERD، اطرح النسبة من الطاقة الناتجة.</p></details>
+    <details><summary>عدد الأغشية كفاية؟</summary><p>ده حصر أولي من تدفق الغشاء والمساحة. التصميم الفعلي بيشمل عدد الأغشية في كل وعاء، ومعدل الاسترجاع لكل غشاء، وضغط كل مرحلة، وجودة المياه الداخلة (SDI والعكارة) — وده شغل مصمم أغشية.</p></details>
+    <details><summary>التكلفة بتشمل إيه؟</summary><p>كهرباء + كيماويات + إهلاك أغشية بس. مش داخلة: رأس المال (مضخات وأوعية وهيكل)، ولا الصيانة والعمالة، ولا استبدال الفلاتر الأولية، ولا التخلص من الرفض.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة محطة التناضح العكسي: التصرف والضغط والطاقة · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var AR="٠١٢٣٤٥٦٧٨٩", LAT="0123456789";
+function ar(v,d){ if(v===null||v===undefined||!isFinite(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function $(id){return document.getElementById(id);}
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function clamp(v,lo,hi){ if(!isFinite(v)) return lo; return Math.min(hi,Math.max(lo,v)); }
+
+var KOS=0.7;
+
+var LIM={tds:[200,45000],prod:[1,500],rec:[30,85],rej:[90,99.5],flux:[10,30],area:[2.8,37],
+  margin:[2,10],eff:[50,90],hours:[8,24],pe:[0.5,10],pm:[500,50000],life:[1,7],pchem:[0,10]};
+var DEC={tds:0,prod:0,rec:0,rej:1,flux:0,area:1,margin:0,eff:0,hours:0,pe:1,pm:0,life:0,pchem:1};
+var STEP={tds:100,prod:1,rec:5,rej:0.5,flux:1,area:0.1,margin:1,eff:5,hours:1,pe:0.5,pm:500,life:1,pchem:0.5};
+
+function read(id){
+  var v=parseFloat($(id).value); if(!isFinite(v)) v=LIM[id][0];
+  v=clamp(v,LIM[id][0],LIM[id][1]);
+  var st=STEP[id]||1; v=Math.round(v/st)*st;
+  return v;
+}
+function show(id){
+  var v=read(id);
+  if($(id).tagName==="SELECT"){ $(id).value=String(v); return v; }
+  $(id).value=(DEC[id]===0)? String(Math.round(v)) : v.toFixed(DEC[id]);
+  if($(id+"R")) $(id+"R").value=v;
+  if($(id+"V")) $(id+"V").textContent=ar(v,DEC[id]);
+  return v;
+}
+
+function run(o){
+  var recF=o.rec/100;
+  var feed=o.prod/recF;
+  var conc=feed-o.prod;
+  var tdsC=o.tds/(1-recF);
+  var tdsP=o.tds*(1-o.rej/100);
+  var piC=KOS*tdsC/1000;
+  var piF=KOS*o.tds/1000;
+  var P=piC+o.margin;
+  var sec=P/(36*recF*(o.eff/100));
+  var qh=o.prod*1000/o.hours;
+  var mem=Math.ceil(qh/(o.flux*o.area));
+  var kwh=o.prod*sec;
+  var costE=kwh*o.pe;
+  var costC=o.prod*o.pchem;
+  var costM=mem*o.pm/(o.life*365);
+  var costD=costE+costC+costM;
+  var st, sc;
+  if(o.tds>20000 && o.rec>55){ st="استرجاع عالي للبحر"; sc="bad"; }
+  else if(o.tds>20000){ st="مياه مالحة"; sc="warn"; }
+  else if(o.rec>=80){ st="استرجاع عالي"; sc="warn"; }
+  else { st="مناسب"; sc="ok"; }
+  return {feed:feed,conc:conc,tdsC:tdsC,tdsP:tdsP,piC:piC,piF:piF,P:P,sec:sec,qh:qh,mem:mem,
+    kwh:kwh,costE:costE,costC:costC,costM:costM,costD:costD,costM3:costD/o.prod,
+    st:st,sc:sc,recF:recF};
+}
+
+function calc(){
+  var o={tds:read("tds"),prod:read("prod"),rec:read("rec"),rej:read("rej"),flux:read("flux"),
+    area:read("area"),margin:read("margin"),eff:read("eff"),hours:read("hours"),
+    pe:read("pe"),pm:read("pm"),life:read("life"),pchem:read("pchem")};
+  var r=run(o);
+  for(var k in o) r[k]=o[k];
+  return r;
+}
+
+function note(r){
+  var n=$("note"), iss=[];
+  var summary="ماء داخل "+ar(r.tds,0)+" ppm لإنتاج "+ar(r.prod,0)+" م³/يوم باسترجاع "+ar(r.rec,0)+"٪: الداخل "+ar(r.feed,1)+" م³/يوم والرفض "+ar(r.conc,1)+" م³/يوم بملوحة "+ar(r.tdsC,0)+" ppm. الضغط المطلوب "+ar(r.P,1)+" بار (أسموزي "+ar(r.piC,1)+")، والطاقة النوعية "+ar(r.sec,2)+" ك.و.س/م³، و"+ar(r.mem,0)+" غشاء. تكلفة المتر "+ar(r.costM3,2)+" جنيه.";
+  if(r.tds>20000 && r.rec>55) iss.push("مياه بملوحة "+ar(r.tds,0)+" ppm مع استرجاع "+ar(r.rec,0)+"٪ — البحر بينزل باسترجاع ٣٥–٤٥٪ عشان الضغط وترسيب الأملاح.");
+  else if(r.rec>=80) iss.push("استرجاع "+ar(r.rec,0)+"٪ عالي — راجع ترسيب الأملاح ومعدلات التركيز، ومحتاج معالجة أولية قوية.");
+  if(r.tds>25000) iss.push("ملوحة "+ar(r.tds,0)+" ppm: الضغط المطلوب "+ar(r.P,1)+" بار — أغشية البحر مختلفة عن أغشية المياه الجوفية.");
+  if(r.sec>4) iss.push("طاقة نوعية "+ar(r.sec,2)+" ك.و.س/م³ عالية — راجع الاسترجاع والضغط أو استخدم استرجاع طاقة.");
+  if(r.tdsP>500) iss.push("ملوحة المنتج "+ar(r.tdsP,0)+" ppm — أعلى من مياه شرب عادية، راجع نسبة الرفض أو استخدم مرحلتين.");
+  if(r.mem>40) iss.push("عدد الأغشية "+ar(r.mem,0)+" كبير — راجع تدفق الغشاء ومساحته وتقسيم الأوعية.");
+  if(r.conc>0 && r.tdsC>70000) iss.push("ملوحة الرفض "+ar(r.tdsC,0)+" ppm عالية جداً — راجع طريقة التخلص من الرفض.");
+  n.className="note"+((r.sc==="bad")?" warn":"");
+  n.textContent=summary+(iss.length?" "+iss.join(" "):"");
+}
+
+function recTable(r){
+  var tb=$("recTbl").getElementsByTagName("tbody")[0], h="";
+  var list=[40,50,60,65,70,75,80,85];
+  for(var i=0;i<list.length;i++){
+    var o={tds:r.tds,prod:r.prod,rec:list[i],rej:r.rej,flux:r.flux,area:r.area,margin:r.margin,
+      eff:r.eff,hours:r.hours,pe:r.pe,pm:r.pm,life:r.life,pchem:r.pchem};
+    var d=run(o), st, cl;
+    if(list[i]>=80){ st="عالي"; cl="warn"; }
+    else if(list[i]<=45){ st="منخفض"; cl="warn"; }
+    else { st="متداول"; cl="ok"; }
+    var cur=(list[i]===r.rec)?' style="outline:1px solid rgba(240,180,41,.55)"':'';
+    h+='<tr data-rec="'+list[i]+'"'+cur+'><td><b>'+ar(list[i],0)+'</b> ٪</td><td>'+ar(d.feed,1)+' م³</td><td>'+ar(d.tdsC,0)+' ppm</td><td>'+ar(d.P,1)+' بار</td><td>'+ar(d.sec,2)+'</td><td><span class="flag '+cl+'">'+st+'</span></td></tr>';
+  }
+  tb.innerHTML=h;
+}
+function tdsTable(r){
+  var tb=$("tdsTbl").getElementsByTagName("tbody")[0], h="";
+  var list=[500,1000,2000,3000,5000,10000,20000,35000];
+  for(var i=0;i<list.length;i++){
+    var o={tds:list[i],prod:r.prod,rec:r.rec,rej:r.rej,flux:r.flux,area:r.area,margin:r.margin,
+      eff:r.eff,hours:r.hours,pe:r.pe,pm:r.pm,life:r.life,pchem:r.pchem};
+    var d=run(o), st, cl;
+    if(list[i]>=20000){ st="مياه بحر"; cl="warn"; }
+    else if(list[i]>=10000){ st="مالحة"; cl="warn"; }
+    else { st="جوفية"; cl="ok"; }
+    var cur=(list[i]===r.tds)?' style="outline:1px solid rgba(240,180,41,.55)"':'';
+    h+='<tr data-tds="'+list[i]+'"'+cur+'><td><b>'+ar(list[i],0)+'</b> ppm</td><td>'+ar(d.piC,1)+' بار</td><td>'+ar(d.P,1)+' بار</td><td>'+ar(d.sec,2)+'</td><td>'+ar(d.costM3,2)+' جنيه</td><td><span class="flag '+cl+'">'+st+'</span></td></tr>';
+  }
+  tb.innerHTML=tb.innerHTML+h;
+}
+
+function scene(r){
+  var g1=$("gPlant"), g2=$("gLabels");
+  [g1,g2].forEach(function(g){ while(g.firstChild) g.removeChild(g.firstChild); });
+  var y=190;
+  g1.appendChild(el("rect",{x:24,y:y-22,width:52,height:44,rx:4,fill:"#22323e",stroke:"#8fa3b0","stroke-width":"1.2"}));
+  g1.appendChild(el("circle",{cx:50,cy:y,r:12,fill:"none",stroke:"#8ff0b8","stroke-width":1.6}));
+  g1.appendChild(el("line",{x1:50,y1:y,x2:56,y2:y-8,stroke:"#8ff0b8","stroke-width":1.6}));
+  g1.appendChild(el("line",{x1:76,y1:y,x2:132,y2:y,stroke:"#8fa3b0","stroke-width":4}));
+  var fl=el("line",{x1:76,y1:y,x2:132,y2:y,stroke:"#8ff0b8","stroke-width":2,"class":"gasflow"});
+  g1.appendChild(fl);
+  var nShow=Math.min(r.mem,4);
+  for(var i=0;i<nShow;i++){
+    var vx=136+i*46;
+    g1.appendChild(el("rect",{x:vx,y:y-20,width:38,height:40,rx:19,fill:"url(#gVesT)",stroke:"#cfe3ef","stroke-width":"1.1"}));
+    g1.appendChild(el("rect",{x:vx+6,y:y-9,width:26,height:18,rx:8,fill:"none",stroke:"#0c1014",opacity:".35","stroke-width":"1"}));
+  }
+  var ex=136+nShow*46+6;
+  g1.appendChild(el("line",{x1:ex,y1:y,x2:ex+24,y2:y,stroke:"#8fa3b0","stroke-width":4}));
+  g1.appendChild(el("line",{x1:ex+24,y1:y,x2:ex+24,y2:y-64,stroke:"#6aa9ff","stroke-width":3}));
+  g1.appendChild(el("circle",{cx:ex+24,cy:y-74,r:9,fill:"none",stroke:"#6aa9ff","stroke-width":2}));
+  g1.appendChild(el("line",{x1:ex+24,y1:y,x2:ex+24,y2:y+58,stroke:"#f0b429","stroke-width":3,opacity:".85"}));
+  g1.appendChild(el("line",{x1:ex+14,y1:y+58,x2:ex+44,y2:y+58,stroke:"#f0b429","stroke-width":2,opacity:".6"}));
+  g1.appendChild(el("line",{x1:20,y1:y+70,x2:440,y2:y+70,stroke:"#3a4d5b","stroke-width":2}));
+  function txt(x,yy,s,fill,size){ var e=el("text",{x:x,y:yy,fill:fill,"font-size":size||11,"text-anchor":"middle"}); e.textContent=s; g2.appendChild(e); }
+  txt(230, 62, ar(r.prod,0)+" م³/يوم منتج · ضغط "+ar(r.P,1)+" بار", "#8ff0b8", 12);
+  txt(230, 80, "داخل "+ar(r.feed,1)+" · رفض "+ar(r.conc,1)+" م³/يوم · استرجاع "+ar(r.rec,0)+"٪", "#8fa3b0", 10);
+  txt(230, 316, ar(r.mem,0)+" غشاء · "+ar(r.sec,2)+" ك.و.س/م³ · "+ar(r.tdsC,0)+" ppm رفض", "#8fa3b0", 11);
+  txt(230, 334, ar(r.costM3,2)+" جنيه/م³ · "+ar(r.kwh,1)+" ك.و.س/يوم", "#728896", 10);
+  var b=$("sbadge");
+  b.className="sbadge"+(r.sc==="ok"?"":" warn");
+  b.textContent=ar(r.P,1)+" بار · "+ar(r.sec,2)+" ك.و.س/م³";
+}
+
+var AC=null, humGain=null, srcNode=null;
+function audioOn(){
+  if(!AC){
+    var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return false;
+    AC=new Ctx();
+    var len=2*AC.sampleRate, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*0.4;
+    srcNode=AC.createBufferSource(); srcNode.buffer=buf; srcNode.loop=true;
+    var lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=420; lp.Q.value=0.7;
+    humGain=AC.createGain(); humGain.gain.value=0;
+    srcNode.connect(lp); lp.connect(humGain); humGain.connect(AC.destination); srcNode.start();
+  }
+  if(AC.state==="suspended") AC.resume();
+  humGain.gain.setTargetAtTime(0.05,AC.currentTime,0.5);
+  return true;
+}
+function audioOff(){ if(AC&&humGain) humGain.gain.setTargetAtTime(0,AC.currentTime,0.3); }
+var sndOn=false;
+$("sndBtn").addEventListener("click",function(){
+  sndOn=!sndOn;
+  if(sndOn){ sndOn=audioOn(); } else { audioOff(); }
+  this.setAttribute("aria-pressed",sndOn?"true":"false");
+  this.textContent = sndOn? "الصوت: شغّال" : "الصوت: مقفول";
+});
+
+function set(id,v,d){ $(id).textContent=ar(v,d); }
+function render(){
+  var r=calc();
+  set("oP",r.P,1); set("oFeed",r.feed,1); set("oConc",r.conc,1); set("oTdsC",r.tdsC,0);
+  set("oTdsP",r.tdsP,0); set("oPi",r.piC,1); set("oSec",r.sec,2); set("oMem",r.mem,0);
+  set("oKwh",r.kwh,1); set("oCostD",r.costD,0); set("oCostM3",r.costM3,2); set("oQh",r.qh,0);
+  note(r); recTable(r); tdsTable(r); scene(r);
+  window.__tahliya.values={
+    tds:r.tds,prod:r.prod,rec:r.rec,rej:r.rej,flux:r.flux,area:r.area,margin:r.margin,eff:r.eff,
+    hours:r.hours,feed:r.feed,conc:r.conc,tdsC:r.tdsC,tdsP:r.tdsP,piC:r.piC,P:r.P,sec:r.sec,
+    qh:r.qh,mem:r.mem,kwh:r.kwh,costD:r.costD,costM3:r.costM3,status:r.st
+  };
+}
+
+var IDS=["tds","prod","rec","rej","flux","area","margin","eff","hours","pe","pm","life","pchem"];
+IDS.forEach(function(id){
+  var n=$(id), rg=$(id+"R");
+  n.addEventListener("input",function(){ show(id); render(); });
+  n.addEventListener("change",function(){ show(id); render(); });
+  if(rg) rg.addEventListener("input",function(){ n.value=rg.value; show(id); render(); });
+});
+
+$("recTbl").getElementsByTagName("tbody")[0].addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==this&&!(t.getAttribute&&t.getAttribute("data-rec"))) t=t.parentNode;
+  if(!t||t===this) return;
+  $("rec").value=t.getAttribute("data-rec"); show("rec"); render();
+});
+$("tdsTbl").getElementsByTagName("tbody")[0].addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==this&&!(t.getAttribute&&t.getAttribute("data-tds"))) t=t.parentNode;
+  if(!t||t===this) return;
+  $("tds").value=t.getAttribute("data-tds"); show("tds"); render();
+});
+
+var PRE={
+  brackish:{tds:3000,prod:20,rec:65,rej:97,flux:18,area:37,margin:5,eff:75,hours:20},
+  brackish2:{tds:6000,prod:50,rec:70,rej:97,flux:18,area:37,margin:5,eff:75,hours:22},
+  sea:{tds:35000,prod:100,rec:40,rej:99,flux:14,area:37,margin:8,eff:78,hours:24},
+  small:{tds:1000,prod:5,rec:75,rej:96,flux:20,area:7.4,margin:4,eff:70,hours:16}
+};
+var pbtns=$("presets").getElementsByTagName("button");
+for(var i=0;i<pbtns.length;i++){
+  pbtns[i].addEventListener("click",function(){
+    var p=PRE[this.getAttribute("data-p")]; if(!p) return;
+    for(var k in p){ $(k).value=p[k]; show(k); }
+    for(var j=0;j<pbtns.length;j++) pbtns[j].className="";
+    this.className="on";
+    render();
+  });
+}
+
+window.__tahliya={values:null,calc:calc,render:render,version:"238"};
+IDS.forEach(function(id){ show(id); });
+render();
+})();
+</script>
+</body>
+</html>

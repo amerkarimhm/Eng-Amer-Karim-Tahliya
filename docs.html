@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوثيق — حاسبة محطة التناضح العكسي: التصرف والضغط والطاقة · Eng Amer Karim</title>
+<meta name="description" content="توثيق حاسبة التحلية: نسبة الاسترجاع ومياه الرفض وملوحته، الضغط الأسموزي بقانون فانت هوف والضغط المطلوب، الطاقة النوعية، عدد الأغشية، والتكلفة اليومية وتكلفة المتر المكعب، مع مثال محلول والمصادر وحدود الاستخدام والاختبارات.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="التوثيق — حاسبة محطة التناضح العكسي">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Tahliya/docs.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للحاسبة</a></div>
+</header>
+<div class="wrap">
+<h1>توثيق حاسبة محطة التناضح العكسي</h1>
+<p class="sub">كل رقم من نسبة الاسترجاع لحد الضغط والطاقة وعدد الأغشية والتكلفة مكتوب هنا بمعادلته ومصدره.</p>
+
+<h2>الفكرة في سطرين</h2>
+<div class="card">
+<p>الملوحة بتخلق ضغط أسموزي بيقاوم مرور المياه الغشاء. عشان المياه تعدي، لازم ضغط أعلى منه — والفرق ده هو اللي بيدفع المياه ويستهلك الكهرباء.</p>
+<p>نسبة الاسترجاع بتحدد قد إيه من الماء الداخل بيطلع منتج، وبالتالي ملوحة الرفض (وبتالي الضغط المطلوب). الحاسبة بتطلع الداخل والرفض والضغط والطاقة النوعية وعدد الأغشية والتكلفة.</p>
+</div>
+
+<h2>١. الرموز والوحدات</h2>
+<div class="card"><table>
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+<tr><td><code>TDS</code></td><td>الملوحة الكلية الذائبة</td><td>ppm = مجم/لتر</td></tr>
+<tr><td><code>Q_p</code></td><td>الماء المنتج</td><td>م³/يوم</td></tr>
+<tr><td><code>r</code></td><td>نسبة الاسترجاع</td><td>%</td></tr>
+<tr><td><code>Q_f · Q_c</code></td><td>الماء الداخل والرفض</td><td>م³/يوم</td></tr>
+<tr><td><code>π</code></td><td>الضغط الأسموزي</td><td>بار</td></tr>
+<tr><td><code>P</code></td><td>الضغط المطلوب</td><td>بار</td></tr>
+<tr><td><code>SEC</code></td><td>الطاقة النوعية</td><td>ك.و.س/م³</td></tr>
+<tr><td><code>J</code></td><td>تدفق الغشاء</td><td>لتر/م²/ساعة</td></tr>
+<tr><td><code>A_m</code></td><td>مساحة الغشاء</td><td>م²</td></tr>
+</tbody></table></div>
+
+<h2>٢. المعادلات خطوة بخطوة</h2>
+
+<h3>الخطوة ١ — التصرفات</h3>
+<div class="eq">Q_f = Q_p / r &nbsp;، &nbsp; Q_c = Q_f − Q_p</div>
+
+<h3>الخطوة ٢ — الملوحة</h3>
+<div class="eq">TDS_رفض = TDS_داخل / (1 − r)<br>TDS_منتج = TDS_داخل × (1 − نسبة الرفض)</div>
+<p>الأملاح مش بتتبخر: كلها بتفضل في الجزء اللي مش نزل منتج، فمركزة الأملاح بتزيد بنسبة ١÷(١−الاسترجاع).</p>
+
+<h3>الخطوة ٣ — الضغط الأسموزي</h3>
+<div class="eq">π (bar) ≈ 0.7 × TDS (g/L)</div>
+<p>من قانون فانت هوف π = i·c·R·T. لكلوريد الصوديوم عند حرارة الغرفة الناتج ≈ ٠٫٧ بار لكل جرام/لتر.</p>
+
+<h3>الخطوة ٤ — الضغط المطلوب</h3>
+<div class="eq">P = π_رفض + هامش التصميم</div>
+
+<h3>الخطوة ٥ — الطاقة النوعية</h3>
+<div class="eq">SEC = P / (36 × r × η_مضخة) &nbsp;(kWh/m³)</div>
+<p>الـ ٣٦ بتحوّل بار × م³/ساعة لكيلوواط (١ بار·م³/ساعة ≈ ٠٫٠٢٧٨ ك.واط). والقسمة على الاسترجاع لأن اللي بيتضخ بنفس الضغط هو الماء الداخل كله، والمنتج جزء منه.</p>
+
+<h3>الخطوة ٦ — عدد الأغشية</h3>
+<div class="eq">Q_ساعة = Q_p × 1000 / ساعات التشغيل &nbsp;(L/h)<br>عدد الأغشية = ⌈ Q_ساعة / (J × A_m) ⌉</div>
+
+<h3>الخطوة ٧ — التكلفة</h3>
+<div class="eq">كهرباء = SEC × Q_p × سعر الك.و.س<br>
+كيماويات = Q_p × سعر الم³<br>
+إهلاك أغشية = عدد الأغشية × سعر الغشاء / (العمر بالسنين × 365)<br>
+تكلفة الم³ = (كهرباء + كيماويات + إهلاك) / Q_p</div>
+
+<h2>٣. مثال محلول بالأرقام</h2>
+<div class="card">
+<p>مياه جوفية ٣٠٠٠ ppm · منتج ٢٠ م³/يوم · استرجاع ٦٥٪ · رفض ملحي ٩٧٪ · تدفق ١٨ لتر/م²/س · غشاء ٨٠٤٠ بمساحة ٣٧ م² · هامش ٥ بار · كفاءة مضخة ٧٥٪ · ٢٠ ساعة تشغيل · كهرباء ٢٫٥ جنيه/ك.و.س · غشاء ٩٠٠٠ جنيه · عمر ٣ سنين · كيماويات ١٫٥ جنيه/م³.</p>
+<table>
+<thead><tr><th>البند</th><th>الحساب</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>الماء الداخل</td><td>20 ÷ 0.65</td><td><b><span class="num">30.77 m³/day</span></b></td></tr>
+<tr><td>مياه الرفض</td><td>30.77 − 20</td><td><span class="num">10.77 m³/day</span></td></tr>
+<tr><td>ملوحة الرفض</td><td>3000 ÷ 0.35</td><td><b><span class="num">8,571 ppm</span></b></td></tr>
+<tr><td>ملوحة المنتج</td><td>3000 × 0.03</td><td><span class="num">90 ppm</span></td></tr>
+<tr><td>الضغط الأسموزي للرفض</td><td>0.7 × 8.571</td><td><span class="num">6.0 bar</span></td></tr>
+<tr><td>الضغط المطلوب</td><td>6.0 + 5</td><td><b><span class="num">11.0 bar</span></b></td></tr>
+<tr><td>الطاقة النوعية</td><td>11 ÷ (36 × 0.65 × 0.75)</td><td><b><span class="num">0.627 kWh/m³</span></b></td></tr>
+<tr><td>تصرف المنتج بالساعة</td><td>20 × 1000 ÷ 20</td><td><span class="num">1,000 L/h</span></td></tr>
+<tr><td>عدد الأغشية</td><td>1000 ÷ (18 × 37)</td><td><b><span class="num">2 أغمشية</span></b></td></tr>
+<tr><td>كهرباء يومية</td><td>0.627 × 20</td><td><span class="num">12.5 kWh</span></td></tr>
+<tr><td>تكلفة الكهرباء</td><td>12.5 × 2.5</td><td><span class="num">31.4 EGP</span></td></tr>
+<tr><td>الكيماويات</td><td>20 × 1.5</td><td><span class="num">30.0 EGP</span></td></tr>
+<tr><td>إهلاك الأغشية</td><td>2 × 9000 ÷ (3×365)</td><td><span class="num">16.4 EGP</span></td></tr>
+<tr><td>التكلفة اليومية</td><td>31.4 + 30.0 + 16.4</td><td><b><span class="num">77.8 EGP</span></b></td></tr>
+<tr><td>تكلفة المتر المكعب</td><td>77.8 ÷ 20</td><td><b><span class="num">3.89 EGP/m³</span></b></td></tr>
+</tbody></table>
+<p>الأرقام دي هي نفسها اللي بتطلع في الحاسبة بنفس المدخلات.</p>
+</div>
+
+<h2>٤. المصادر</h2>
+<div class="card">
+<ul>
+<li><b>الضغط الأسموزي (فانت هوف)</b> — π = i·c·R·T؛ لكلوريد الصوديوم عند ~٢٥°م الناتج ≈ ٠٫٧ بار لكل جرام/لتر. <b>تقدير هندسي</b> لحسابات أولية؛ الأملاح الثنائية (كالسيوم، كبريتات) بتدي قيم مختلفة والبرامج المتخصصة بتحسبها بالأيونات.</li>
+<li><b>نسبة الاسترجاع</b> — مفاهيم متعارف عليها في تصميم RO: مياه جوفية ٦٥–٨٠٪، مياه بحر ٣٥–٤٥٪. <b>القيم إرشادية متداولة</b>، والحد الحقيقي بيحدده ترسيب الأملاح (scaling) على الغشاء.</li>
+<li><b>الطاقة النوعية</b> — SEC = P/(36·r·η). العلاقة القياسية بين الضغط والتصرف والقدرة: ١ بار × ١ م³/ساعة ≈ ٠٫٠٢٧٨ ك.واط (١÷٣٦).</li>
+<li><b>تدفق الغشاء ١٨ لتر/م²/ساعة</b> — <b>تقديري</b> للمياه الجوفية؛ مياه البحر ١٠–١٥، والمياه النهرية قد تصل ٢٠+. الرقم من كتالوج الغشاء.</li>
+<li><b>مساحات الأغشية</b> — ٤٠٢١ ≈ ٢٫٨ م²، ٤٠٤٠ ≈ ٧٫٤ م²، ٨٠٤٠ ≈ ٣٧ م² — مقاسات تجارية متداولة.</li>
+<li><b>نسبة الرفض الملحي ٩٦–٩٩٫٥٪</b> — حسب نوع الغشاء وحالة المياه؛ القيمة الافتراضية ٩٧٪ تقديرية.</li>
+<li><b>هامش الضغط ٥ بار</b> — <b>تقديري</b> فوق الضغط الأسموزي؛ القيمة الحقيقية بتتحدد من تدفق الغشاء ودرجة الحرارة وتصميم الوعاء.</li>
+</ul>
+<div class="note">سياسة المصادر: العلاقات الأساسية مذكورة، والقيم التقديرية مكتوب جنبها «تقديرية»، ومفيش رقم بند أو صفحة مخترع.</div>
+</div>
+
+<h2>٥. حدود الاستخدام</h2>
+<div class="card">
+<ul>
+<li>دي حاسبة <b>حصر أولي</b> لمحطة RO: تصرفات وضغط وطاقة وعدد أغشية وتكلفة تشغيل — مش تصميم محطة.</li>
+<li>مفيش فيها ترسيب الأملاح (scaling) ولا مؤشر تشبع ولا معالجة أولية ولا جرعات مانع الترسيب.</li>
+<li>مفيش استرجاع طاقة (ERD) — محطات مياه البحر بتحتاجه وبيوفر ٣٠–٤٠٪ من الطاقة.</li>
+<li>الضغط الأسموزي تقديري بمعامل واحد لكل الأملاح، ومفيش حساب لدرجة الحرارة ولا لانخفاض التدفق مع العمر.</li>
+<li>مفيش تقسيم مراحل ولا أوعية ولا فقد الضغط في الفلاتر الأولية — الضغط المطلوب تقديري.</li>
+<li>التكلفة تشغيل (كهرباء + كيماويات + إهلاك أغشية) بس، من غير رأس مال ولا عمالة ولا صيانة ولا التخلص من الرفض.</li>
+</ul>
+</div>
+
+<h2>٦. حدود الإدخال</h2>
+<div class="card"><table>
+<thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead><tbody>
+<tr><td>الملوحة</td><td><span class="num">200 – 45,000 ppm</span></td><td>بتتقص على أقرب ١٠٠</td></tr>
+<tr><td>المنتج المطلوب</td><td><span class="num">1 – 500 m³/day</span></td><td>بيتقص على م³ صحيح</td></tr>
+<tr><td>الاسترجاع</td><td><span class="num">30 – 85 %</span></td><td>بيتقص على أقرب ٥، ومن ٨٠ تحذير</td></tr>
+<tr><td>نسبة الرفض</td><td><span class="num">90 – 99.5 %</span></td><td>بتتقص على أقرب ٠٫٥</td></tr>
+<tr><td>تدفق الغشاء</td><td><span class="num">10 – 30 L/m²/h</span></td><td>بيتقص على عدد صحيح</td></tr>
+<tr><td>مساحة الغشاء</td><td>٢٫٨ · ٧٫٤ · ٣٧ م²</td><td>اختيار من المقاسات التجارية بس</td></tr>
+<tr><td>هامش الضغط</td><td><span class="num">2 – 10 bar</span></td><td>بيتقص على بار صحيح</td></tr>
+<tr><td>كفاءة المضخة</td><td><span class="num">50 – 90 %</span></td><td>بتتقص على أقرب ٥</td></tr>
+<tr><td>ساعات التشغيل</td><td><span class="num">8 – 24 h</span></td><td>بتتقص على ساعة صحيحة</td></tr>
+<tr><td>الأسعار</td><td>كهرباء <span class="num">0.5–10</span> · غشاء <span class="num">500–50,000</span> · كيماويات <span class="num">0–10</span></td><td>بتتقص على أقرب حد</td></tr>
+<tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN</td></tr>
+</tbody></table>
+<p>مفيش حالة بتطلّع NaN: الاسترجاع بحد أدنى ٣٠٪ فالمقام (١−الاسترجاع) مش بيوصل صفر، وساعات التشغيل بحد أدنى ٨، والمنتج بحد أدنى ١ م³.</p></div>
+
+<h2>٧. الاختبارات المتطرفة</h2>
+<div class="card"><table>
+<thead><tr><th>الحالة</th><th>المدخلات</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>أقصى حالة</td><td>٤٥٬٠٠٠ ppm · ٥٠٠ م³/يوم · استرجاع ٨٥٪ · غشاء ٢٫٨ م² · هامش ١٠ بار</td><td>داخل ٥٨٨٫٢ م³/يوم · ملوحة رفض ٣٠٠٬٠٠٠ ppm · ضغط ٢٢٠ بار · طاقة ١٤٫٣٨ ك.و.س/م³ · ٢٢٣٣ غشاء → تحذير</td></tr>
+<tr><td>أصغر حالة</td><td>٢٠٠ ppm · ١ م³/يوم · استرجاع ٣٠٪</td><td>داخل ٣٫٣ م³/يوم · رفض ٢٨٦ ppm · ضغط ٢٫٢ بار · طاقة ٠٫٢٣ ك.و.س/م³ · صفر NaN</td></tr>
+<tr><td>مياه بحر ٣٥٬٠٠٠ ppm</td><td>١٠٠ م³/يوم · استرجاع ٤٠٪ · هامش ٨ بار</td><td>ضغط ٤٨٫٨ بار · طاقة ٤٫٢٤ ك.و.س/م³ · ٩ أغشية · ١٢٫٨٤ جنيه/م³</td></tr>
+<tr><td>قيم فوق الحد</td><td>كل الخانات ٩٩٩٩</td><td>بتتقص على الحدود والحساب بيكمل</td></tr>
+<tr><td>خانات فاضية</td><td>كل الخانات فاضية</td><td>بترجع للحد الأدنى، صفر NaN</td></tr>
+<tr><td>قيم سالبة ونصوص</td><td>−٣٠٠٠ · «abc» · «؟»</td><td>بترجع للحد الأدنى، صفر NaN</td></tr>
+</tbody></table></div>
+
+<h2>٨. ملاحظة على الأرقام</h2>
+<div class="card"><p>كل رقم في الصفحة متاح للقراءة برمجياً من <code>window.__tahliya.values</code> بعد أي تعديل. لو راجعت رقم ولقيته مختلف، القياس هو المرجع.</p></div>
+
+<div class="foot">Eng Amer Karim — حاسبة محطة التناضح العكسي · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
